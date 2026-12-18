@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
+import SEO from '../../components/common/SEO';
 import {
   Award,
   UserCheck,
@@ -63,15 +63,32 @@ const JOURNEY_STEPS = [
 ];
 
 export default function HomePage() {
+  const localBusinessSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'LocalBusiness',
+    name: COMPANY.name,
+    url: COMPANY.website,
+    telephone: COMPANY.phone,
+    email: COMPANY.email,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'C/O WORKAFELLA, 6-3-252/2, ERRAM MANZIL, BANJARA HILLS MAIN ROAD',
+      addressLocality: 'Hyderabad',
+      addressRegion: 'Telangana',
+      postalCode: '500004',
+      addressCountry: 'IN',
+    },
+    description:
+      'Visa and immigration consultancy in Banjara Hills, Hyderabad with 9 years of experience in Student Visas, Visit Visas, and Work Visas.',
+  };
+
   return (
     <>
-      <Helmet>
-        <title>{COMPANY.name} | Visa Consultancy in Hyderabad</title>
-        <meta
-          name="description"
-          content="SR Global Visas & Immigrations offers 9 years of experience in personalized Student Visa, Visit Visa, and Work Visa consultation in Banjara Hills, Hyderabad."
-        />
-      </Helmet>
+      <SEO
+        path="/"
+        description="SR Global Visas & Immigrations offers 9 years of experience in personalized Student Visa, Visit Visa, and Work Visa consultation in Banjara Hills, Hyderabad."
+        schema={localBusinessSchema}
+      />
 
       {/* SECTION 01 — HERO EXPERIENCE */}
       <HeroSection />

@@ -1,6 +1,7 @@
 export const COMPANY = {
   name: 'SR Global Visas And Immigrations',
   shortName: 'SR Global Visas',
+  website: 'https://www.srglobalvisas.com',
   tagline: 'Your Global Adventure Starts Now.',
   experienceYears: 9,
   industry: 'Visa and Immigration Consultancy',
