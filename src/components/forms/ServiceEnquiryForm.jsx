@@ -24,6 +24,9 @@ export default function ServiceEnquiryForm({
     setSubmitting(true);
     await new Promise((r) => setTimeout(r, 600));
     setSubmitting(false);
+    if (typeof window.gtag_report_conversion === 'function') {
+      window.gtag_report_conversion();
+    }
     toast.success('Thank you! Your enquiry has been received. Our team will contact you shortly.');
     setFormData({});
     setConsent(false);

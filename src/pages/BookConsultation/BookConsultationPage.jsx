@@ -38,6 +38,9 @@ export default function BookConsultationPage() {
     await new Promise((r) => setTimeout(r, 700));
     setLoading(false);
     setSubmitted(true);
+    if (typeof window.gtag_report_conversion === 'function') {
+      window.gtag_report_conversion();
+    }
     toast.success('Consultation request submitted!');
   };
 

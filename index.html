@@ -14,6 +14,21 @@
 
       gtag('config', 'AW-18634842088');
     </script>
+    <!-- Event snippet for Contact conversion page -->
+    <script>
+      function gtag_report_conversion(url) {
+        var callback = function () {
+          if (typeof(url) != 'undefined') {
+            window.location = url;
+          }
+        };
+        gtag('event', 'conversion', {
+          'send_to': 'AW-18634842088/Yd-6CKOZ988dEOi_5LVF',
+          'event_callback': callback
+        });
+        return false;
+      }
+    </script>
     <title>SR Global Visas &amp; Immigrations | Luxury Visa &amp; Immigration Consultancy in Hyderabad</title>
     <meta name="description" content="SR Global Visas & Immigrations is a Hyderabad-based visa and immigration consultancy with 9 years of experience, offering personalized guidance for Student Visas, Visit Visas, and Work Visas." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
