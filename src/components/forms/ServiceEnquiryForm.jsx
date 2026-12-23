@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import toast from 'react-hot-toast';
 import LuxuryButton from '../common/LuxuryButton';
+import { submitEnquiry } from '../../utils/submitEnquiry';
 
 export default function ServiceEnquiryForm({
   title,
@@ -22,14 +23,22 @@ export default function ServiceEnquiryForm({
       return;
     }
     setSubmitting(true);
-    await new Promise((r) => setTimeout(r, 600));
-    setSubmitting(false);
-    if (typeof window.gtag_report_conversion === 'function') {
-      window.gtag_report_conversion();
+    try {
+      await submitEnquiry(
+        { ...formData, Source: title },
+        `${title} — ${formData.fullName || 'New Enquiry'}`
+      );
+      if (typeof window.gtag_report_conversion === 'function') {
+        window.gtag_report_conversion();
+      }
+      toast.success('Thank you! Your enquiry has been received. Our team will contact you shortly.');
+      setFormData({});
+      setConsent(false);
+    } catch {
+      toast.error('Unable to send enquiry right now. Please call +91 7702021277.');
+    } finally {
+      setSubmitting(false);
     }
-    toast.success('Thank you! Your enquiry has been received. Our team will contact you shortly.');
-    setFormData({});
-    setConsent(false);
   };
 
   return (

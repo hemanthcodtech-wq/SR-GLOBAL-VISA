@@ -4,6 +4,7 @@ import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import toast from 'react-hot-toast';
 import LuxuryButton from '../common/LuxuryButton';
+import { submitEnquiry } from '../../utils/submitEnquiry';
 
 const enquirySchema = z.object({
   fullName: z.string().min(2, 'Please enter your full name'),
@@ -30,12 +31,29 @@ export default function QuickEnquirySection() {
     },
   });
 
-  const onSubmit = async () => {
-    await new Promise((r) => setTimeout(r, 600));
-    toast.success(
-      'Thank you! Your enquiry has been received. Our team will contact you shortly.'
-    );
-    reset();
+  const onSubmit = async (values) => {
+    try {
+      await submitEnquiry(
+        {
+          'Full Name': values.fullName,
+          'Mobile Number': values.mobile,
+          'Email Address': values.email,
+          'Preferred Destination': values.destination,
+          'Visa Type': values.visaType,
+          Source: 'Homepage Quick Visa Enquiry',
+        },
+        `Quick Visa Enquiry: ${values.visaType} — ${values.fullName}`
+      );
+      if (typeof window.gtag_report_conversion === 'function') {
+        window.gtag_report_conversion();
+      }
+      toast.success(
+        'Thank you! Your enquiry has been received. Our team will contact you shortly.'
+      );
+      reset();
+    } catch {
+      toast.error('Unable to send enquiry right now. Please call +91 7702021277.');
+    }
   };
 
   return (

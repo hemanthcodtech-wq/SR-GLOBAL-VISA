@@ -5,6 +5,7 @@ import { CheckCircle2 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import LuxuryButton from '../../components/common/LuxuryButton';
 import { COMPANY } from '../../data/company';
+import { submitEnquiry } from '../../utils/submitEnquiry';
 
 export default function BookConsultationPage() {
   const [step, setStep] = useState(1);
@@ -35,13 +36,35 @@ export default function BookConsultationPage() {
       return;
     }
     setLoading(true);
-    await new Promise((r) => setTimeout(r, 700));
-    setLoading(false);
-    setSubmitted(true);
-    if (typeof window.gtag_report_conversion === 'function') {
-      window.gtag_report_conversion();
+    try {
+      await submitEnquiry(
+        {
+          'Full Name': data.fullName,
+          'Mobile Number': data.mobile,
+          'Email Address': data.email,
+          City: data.city,
+          'Visa Type': data.visaType,
+          'Preferred Destination': data.destination,
+          Purpose: data.purpose,
+          Timeline: data.timeline,
+          'Preferred Date': data.preferredDate,
+          'Preferred Time': data.preferredTime,
+          Mode: data.mode,
+          Message: data.message,
+          Source: 'Book Consultation Page',
+        },
+        `Consultation Request: ${data.visaType} — ${data.fullName}`
+      );
+      setSubmitted(true);
+      if (typeof window.gtag_report_conversion === 'function') {
+        window.gtag_report_conversion();
+      }
+      toast.success('Consultation request submitted!');
+    } catch {
+      toast.error('Unable to submit request right now. Please call +91 7702021277.');
+    } finally {
+      setLoading(false);
     }
-    toast.success('Consultation request submitted!');
   };
 
   return (
